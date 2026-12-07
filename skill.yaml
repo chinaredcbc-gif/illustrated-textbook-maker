@@ -1,0 +1,6 @@
+name: "illustrated_textbook_maker"
+title: "图文课本机 Illustrated Textbook Maker"
+description: "Turn any course, link, PDF or transcript into a self-contained illustrated textbook — a single chapter or a whole book with a three-level tree — taught on the page, with a diagram, plain-language explanation, a fully worked example, a hands-on practice layer (runnable code/commands + variant exercise), confusion points and a check. Project-tutorial sources are delivered flow-first (a foolproof step flow as the main product, textbook as appendix). Video sources are transcribed first (timestamped transcript saved beside the book), and prompts, code and settings appearing in the source are extracted verbatim into an asset appendix with confidence grades and a paste-ready usable version per asset. Deliveries are single-file and pass a whole-book package check before delivery."
+category: "Work and knowledge"
+version: "4.0.0"
+include_in_prompt: true

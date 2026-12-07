@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照着做就行：给一条视频加上字幕 · 图文课本机流程模式</title><style>
+:root{--ink:#2b2620;--muted:#7a7264;--paper:#fffdf7;--card:#ffffff;--accent:#2f7d6b;--accent2:#e8a33d;--line:#e9e2d2}
+*{box-sizing:border-box}body{margin:0;background:#f6f1e6;color:var(--ink);font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+h1{font-size:25px;line-height:1.4}
+.fintro{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent2);border-radius:12px;padding:12px 18px;margin:16px 0 20px}
+.fstep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.fstep h2{font-size:18px;margin:0 0 6px}
+.fstep h2 input{width:17px;height:17px;vertical-align:-2px;margin-right:6px}
+.fdo{margin:4px 0 10px}
+.fdone{color:var(--accent);font-weight:600;margin:10px 0 0}
+.fnote{color:var(--muted);font-size:14px;margin:8px 0 0}
+.cp-h{color:var(--muted);font-size:13px;margin:8px 0 4px}
+pre.fprompt,pre.flongprompt{background:#22201c;color:#f2ead8;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre-wrap;margin:0 0 10px}
+details.flong{margin:0 0 10px}
+details.flong summary{cursor:pointer;color:var(--accent);font-weight:600;margin-bottom:6px}
+footer{color:var(--muted);font-size:13px;margin-top:18px}
+</style></head>
+<body><main>
+<h1>照着做就行：给一条视频加上字幕</h1>
+<div class="fintro">全流程一条线：先备好视频 → 再转录出字幕稿并校对 → 最后把字幕烧进视频导出。</div>
+<section class="fstep" data-n="1" id="step-1"><h2><label><input type="checkbox" data-id="1"> 第1步 · 备好视频</label></h2><p class="fdo">把要加字幕的视频放进一个新建文件夹，文件名改成简单的「原片.mp4」。</p><p class="fdone">✅ 完成标准：文件夹里有且只有这一条视频，能正常播放，声音清楚。</p></section><section class="fstep" data-n="2" id="step-2"><h2><label><input type="checkbox" data-id="2"> 第2步 · 转录出字幕稿</label></h2><p class="fdo">把视频交给转录工具跑一遍，导出带时间戳的字幕稿（srt 或 txt 都行）。</p><div class="cp"><div class="cp-h">用在线转录工具时复制这段</div><pre class="fprompt">请把这条视频里的人声逐句转成文字，每句标上开始时间，听不清的地方标 [听不清]，不要猜着补。</pre></div><p class="fnote">没有转录工具时，用剪映的「识别字幕」也能导出字幕稿，效果一样。</p><p class="fdone">✅ 完成标准：手里有一份字幕稿文件，每句台词都带着时间。</p></section><section class="fstep" data-n="3" id="step-3"><h2><label><input type="checkbox" data-id="3"> 第3步 · 校对一遍再烧录</label></h2><p class="fdo">对着视频把字幕稿通读一遍，改掉人名、专有名词的错字，再把字幕烧进视频。</p><details class="flong"><summary>点开复制：烧字幕核对清单</summary><pre class="flongprompt">（烧字幕时照这个清单核对）字幕样式：白色字、黑色描边、字号约 18pt、位置在画面下方安全区内；一行最多两行，断句跟着说话节奏走；人名和专有名词以校对稿为准；烧录前先预览开头、中间、结尾各 10 秒，确认字幕和声音对得上再整条导出。</pre></details><p class="fdone">✅ 完成标准：预览三段，字幕和说话严丝合缝，没有错字。</p></section><section class="fstep" data-n="4" id="step-4"><h2><label><input type="checkbox" data-id="4"> 第4步 · 导出成品</label></h2><p class="fdo">把带字幕的视频导出为新文件，名字写成「原片-带字幕.mp4」，和原片放在一起。</p><p class="fdone">✅ 完成标准：文件夹里有带字幕的成品，从头播到尾字幕都在、没乱码。</p></section>
+<footer>打勾保存在本机浏览器里（localStorage），关掉重开还在。由图文课本机 illustrated_textbook_maker 流程模式生成。</footer>
+<script>document.querySelectorAll('input[type=checkbox][data-id]').forEach(cb=>{const k='flow-'+cb.dataset.id;cb.checked=localStorage.getItem(k)==='1';cb.addEventListener('change',()=>localStorage.setItem(k,cb.checked?'1':'0'))})</script>
+</main></body></html>

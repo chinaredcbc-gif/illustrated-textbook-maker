@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>什么是 Agent：它和普通 AI 差在哪 · 图文课本机</title><style>
+:root{--ink:#2b2620;--muted:#7a7264;--paper:#fffdf7;--card:#ffffff;--accent:#2f7d6b;--accent2:#e8a33d;--line:#e9e2d2}
+*{box-sizing:border-box}body{margin:0;background:#f6f1e6;color:var(--ink);font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:28px;line-height:1.35;margin:8px 0 6px}
+.goal{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent2);border-radius:12px;padding:14px 18px;margin:16px 0 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+h2{font-size:19px;margin:0 0 10px;color:var(--accent)}
+figure{margin:0;text-align:center}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.step{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 14px}
+.step b{display:block}
+.note{color:var(--muted);font-size:14px}
+.conf{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px;background:var(--paper)}
+.check{background:#eef6f2;border-color:#cfe5da}
+pre.code{background:#22201c;color:#f2ead8;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;white-space:pre-wrap}
+.practice-code{margin:10px 0}
+.variant{border:1px dashed var(--accent2);border-radius:10px;padding:12px 16px;background:#fdf6e3;margin-top:12px}
+.coverage{color:var(--muted);font-size:13.5px;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.booknav{display:flex;justify-content:space-between;gap:12px;margin:0 0 16px;font-size:14px}
+.booknav span{color:var(--muted)}
+.transcript{color:var(--muted);font-size:13.5px;background:#eef6f2;border:1px dashed #cfe5da;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.timestamps{color:var(--muted);font-size:13.5px;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.asset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px;background:var(--paper)}
+.asset b.asset-title{display:block;font-size:16px;margin-bottom:4px}
+.asset-usable{border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;background:#eef6f2}
+.asset-usable b{display:block;margin-bottom:2px}
+.asset-usable .note{display:block;margin-bottom:6px}
+.asset-meta{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+a{color:var(--accent)}
+footer{color:var(--muted);font-size:13px}
+</style></head>
+<body><main>
+<h1>什么是 Agent：它和普通 AI 差在哪</h1>
+
+<div class="goal"><b>本章一句话：</b>学完你能用一句话说清 Agent 和普通 AI 的区别，并能判断一个产品到底是不是 Agent。</div>
+<section id="diagram"><h2>先看图</h2><figure><svg viewBox="0 0 680 150" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="30" width="148" height="52" rx="12" fill="#eef6f2" stroke="#2f7d6b"/><text x="84" y="61" text-anchor="middle" font-size="14" fill="#2b2620">拿到目标</text><text x="168" y="61" text-anchor="middle" font-size="16" fill="#2f7d6b">→</text><rect x="178" y="30" width="148" height="52" rx="12" fill="#eef6f2" stroke="#2f7d6b"/><text x="252" y="61" text-anchor="middle" font-size="14" fill="#2b2620">自己规划步骤</text><text x="336" y="61" text-anchor="middle" font-size="16" fill="#2f7d6b">→</text><rect x="346" y="30" width="148" height="52" rx="12" fill="#eef6f2" stroke="#2f7d6b"/><text x="420" y="61" text-anchor="middle" font-size="14" fill="#2b2620">调工具动手</text><text x="504" y="61" text-anchor="middle" font-size="16" fill="#2f7d6b">→</text><rect x="514" y="30" width="148" height="52" rx="12" fill="#eef6f2" stroke="#2f7d6b"/><text x="588" y="61" text-anchor="middle" font-size="14" fill="#2b2620">检查结果</text><path d="M 588 88 C 588 138, 84 138, 84 88" fill="none" stroke="#e8a33d" stroke-width="2" marker-end="url(#arr)"/><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#e8a33d"/></marker></defs><text x="340" y="146" text-anchor="middle" font-size="13" fill="#b57f22">不对就回到第一步，再来一轮</text></svg><figcaption class="diagram-caption">先看箭头：普通 AI 是一条直线，问完就结束；Agent 是一个圈，检查不过就回到第一步再来一轮，重点看最下面那条回头箭头。</figcaption></figure></section>
+<section id="plain"><h2>白话讲解</h2><p>先打个比方：普通 AI 像一个问答窗口，你问一句，它答一句，答完就关窗。Agent 像一个会自己找路的助理，你只给它一个目标，比如帮我做一条火柴人短片的分镜，它自己拆步骤、找资料、动手做，做完还回头检查对不对。</p><p>这个比方像的地方，是助理会自己分步骤；不像的地方，是 Agent 不是真人，它靠大模型负责想，靠工具负责动手，靠检查规则负责判断对错，三样缺一样都转不起来。</p><p>准确说法是：Agent 是能围绕一个目标，自己规划步骤、调用工具、检查结果，并在不对时再来一轮的系统。判断一个产品是不是 Agent，就看它有没有那个圈：只问答不做事的，是普通 AI；能自己走完一圈并回头检查的，才是 Agent。</p></section>
+<section id="example"><h2>完整例子：让 Agent 帮小林准备一条火柴人短片</h2><p>目标只给一句：帮我准备一条关于熬夜的火柴人短片，要有分镜和旁白。看看 Agent 是怎么自己走完一圈的。</p><div class="step"><b>第1步 · 拿到目标，先拆任务</b>Agent 先把目标拆成四件小事：定选题角度、写 6 场分镜、写每场旁白、定字幕和时长。它没有马上开写，因为顺序错了，后面全要返工。<div class="note">跳过这步会怎样：直接写旁白，最后发现分镜装不下，只能推倒重来。</div></div><div class="step"><b>第2步 · 调工具动手</b>它去提示词库里查熬夜题材的成熟提示词，挑出能用的结构，再按火柴人的角色锁写分镜：白圆脸、两个黑点眼睛、不拍真实五官。<div class="note">工具在这里是手：查库、写文件、算时长，都是工具干的，想是模型干的。</div></div><div class="step"><b>第3步 · 检查结果</b>写完它自己对一遍检查表：6 场是不是每场只有一个节拍，旁白每场是不是 55 到 60 字，角色有没有漂。发现第 3 场旁白只有 30 字，太短。<div class="note">检查不是感觉不错，是对着写死的标准一条条过。</div></div><div class="step"><b>第4步 · 不对就再来一轮，对了才交卷</b>它只重写第 3 场旁白，补到 57 字，其他场不动。再检查一遍，全过，才把分镜和旁白一起交出来。<div class="note">再来一轮不是全部重做，是只修没过的那一处。</div></div><p><b>这个例子记住一句：</b>给目标，它拆步、动手、检查、只修没过的地方，这就是 Agent 的一圈。</p></section>
+
+<section id="confusion"><h2>这里最容易懵</h2><div class="conf"><b>误以为：Agent 就是更聪明的聊天机器人</b><br>为什么容易这样想：因为它们都用同一个大模型，看起来都在说话，很容易以为只是聪明程度不同。<br>记住这一句：区别不在聪不聪明，在有没有那个圈：能不能自己动手做事并回头检查。</div><div class="conf"><b>误以为：用了 Agent 就完全不用人管了</b><br>为什么容易这样想：宣传里常说全自动，听起来像交出去就不用看了。<br>记住这一句：Agent 自己走圈，但目标、标准和最后拍板还是人给的；标准没给对，它会认真地把错事做完。</div><div class="conf"><b>误以为：会调用工具就是 Agent</b><br>为什么容易这样想：很多产品接了一个搜索或画图功能，就自称 Agent。<br>记住这一句：调一次工具只是伸了一次手；能规划、检查、不对再来一轮，才算 Agent。</div></section>
+
+
+
+<section id="check" class="check"><h2>3 分钟过关检查</h2><p>用自己的话回答两问：1. Agent 和普通 AI 最核心的区别是什么？2. 你手机里任意一个自称 AI 助手的产品，它有没有检查和再来一轮？举出证据。</p><p><b>过关标准：</b>能说出区别在那个圈（规划、动手、检查、迭代），并能给第二个问题举出一个具体证据，就算过。</p><p class="note">没过就回看：白话讲解和知识图这两节。</p></section>
+
+<section id="further"><h2>学完再看</h2><ul><li><a href="https://huggingface.co/learn/agents-course">Hugging Face AI Agents Course</a> — 学完本章再去看它，它把这一圈拆成正式的 Thought、Action、Observation 术语，和本章是同一件事的两种说法。</li></ul></section>
+<footer>来源：《Agent 入门 12 步路线》第 2 步 大模型与 Agent 基础；Hugging Face AI Agents Course 第一章 · 由图文课本机 illustrated_textbook_maker 生成</footer>
+</main></body></html>
